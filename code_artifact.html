@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أديداس ألترا بوست | طاقة لا تنتهي</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000', // Black
+                        'primary-hover': '#333333',
+                        accent: '#cfff04', // Adidas-style neon yellow/green
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- خطوط جوجل: Tajawal للغة العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* فئات الحركة (Animations) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* انتقال رسومات SVG */
+        .shoe-part {
+            transition: fill 0.6s ease-in-out, stroke 0.6s ease-in-out;
+        }
+        
+        .floating-shoe {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-white/80 backdrop-blur-md border-b border-zinc-200/50 shadow-sm"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- شعار مبسط يشبه خطوط أديداس -->
+                    <svg viewBox="0 0 100 100" class="w-10 h-10 text-primary">
+                        <polygon points="10,80 30,80 50,30 30,30" fill="currentColor" />
+                        <polygon points="40,80 60,80 80,30 60,30" fill="currentColor" />
+                        <polygon points="70,80 90,80 110,30 90,30" fill="currentColor" />
+                    </svg>
+                    <span class="font-black text-2xl tracking-tighter text-primary uppercase pr-2 font-sans" dir="ltr">ADIDAS</span>
+                </div>
+
+                <!-- قائمة سطح المكتب -->
+                <div class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#features" class="text-sm font-bold text-zinc-600 hover:text-primary transition-colors">التقنية</a>
+                    <a href="#design" class="text-sm font-bold text-zinc-600 hover:text-primary transition-colors">الألوان</a>
+                    <a href="#reviews" class="text-sm font-bold text-zinc-600 hover:text-primary transition-colors">المراجعات</a>
+                    <a href="#faq" class="text-sm font-bold text-zinc-600 hover:text-primary transition-colors">الأسئلة الشائعة</a>
+                </div>
+
+                <!-- زر اتخاذ الإجراء -->
+                <div class="hidden md:flex items-center">
+                    <button class="bg-primary hover:bg-primary-hover text-white px-8 py-2.5 font-bold uppercase tracking-wider transition-all transform hover:-translate-y-1 shadow-md hover:shadow-lg">
+                        تسوق الآن
+                    </button>
+                </div>
+
+                <!-- زر قائمة الجوال -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-zinc-900 p-2">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 right-0 w-full bg-white border-b border-zinc-200 shadow-lg origin-top transition-all">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#features" class="mobile-link block px-3 py-3 text-base font-bold text-zinc-800 hover:bg-zinc-100 rounded-sm">التقنية</a>
+                <a href="#design" class="mobile-link block px-3 py-3 text-base font-bold text-zinc-800 hover:bg-zinc-100 rounded-sm">الألوان</a>
+                <a href="#reviews" class="mobile-link block px-3 py-3 text-base font-bold text-zinc-800 hover:bg-zinc-100 rounded-sm">المراجعات</a>
+                <a href="#faq" class="mobile-link block px-3 py-3 text-base font-bold text-zinc-800 hover:bg-zinc-100 rounded-sm">الأسئلة الشائعة</a>
+                <div class="pt-4">
+                    <button class="w-full bg-primary hover:bg-primary-hover text-white px-6 py-4 font-bold uppercase tracking-wider transition-colors shadow-md">
+                        تسوق الآن - 799 ﷼
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-zinc-100">
+        <!-- عناصر الخلفية -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-zinc-200 to-transparent opacity-50 z-0 transform -skew-x-12 translate-x-1/4"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                
+                <!-- نصوص القسم الرئيسي -->
+                <div class="lg:col-span-6 text-center lg:text-right reveal z-20 order-2 lg:order-1 mt-12 lg:mt-0">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary text-accent text-xs font-black uppercase tracking-widest mb-6" dir="ltr">
+                        ULTRABOOST LIGHT
+                    </div>
+                    <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black tracking-tight text-primary mb-6 leading-[1.1] uppercase">
+                        طاقة <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-br from-zinc-700 to-primary">لا تنتهي.</span>
+                    </h1>
+                    <p class="text-xl text-zinc-600 mb-10 max-w-lg mx-auto lg:mx-0 font-medium leading-relaxed">
+                        أخف حذاء Ultraboost على الإطلاق. اختبر عودة طاقة ملحمية مع كل خطوة بفضل الجيل الجديد من نعل Boost، المصمم ليدفعك للأمام.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-primary hover:bg-primary-hover text-white px-10 py-4 font-bold text-lg uppercase tracking-wider transition-all transform hover:-translate-y-1 shadow-xl hover:shadow-2xl flex justify-center items-center gap-2">
+                            اشترِ الآن
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <button class="bg-white hover:bg-zinc-50 text-primary border-2 border-primary px-10 py-4 font-bold text-lg uppercase tracking-wider transition-all shadow-sm flex justify-center items-center gap-2 group">
+                            شاهد الإعلان
+                            <i data-lucide="play" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- صورة المنتج (SVG تفاعلي) -->
+                <div class="lg:col-span-6 reveal reveal-delay-200 z-10 order-1 lg:order-2">
+                    <div class="relative w-full max-w-2xl mx-auto group">
+                        
+                        <!-- الحذاء (SVG ديناميكي) -->
+                        <div class="floating-shoe">
+                            <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-2xl scale-110 lg:scale-125 transform origin-center translate-x-4">
+                                <defs>
+                                    <!-- أنماط متدرجة -->
+                                    <linearGradient id="grad-upper-black" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#18181b" />
+                                        <stop offset="100%" stop-color="#27272a" />
+                                    </linearGradient>
+                                    <linearGradient id="grad-midsole-white" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="100%" stop-color="#e4e4e7" />
+                                    </linearGradient>
+                                    
+                                    <!-- نسيج Boost (تبسيط) -->
+                                    <pattern id="boost-texture" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+                                        <circle cx="5" cy="5" r="4" fill="#000000" opacity="0.03" />
+                                        <circle cx="2" cy="8" r="3" fill="#ffffff" opacity="0.1" />
+                                    </pattern>
+                                </defs>
+                                
+                                <!-- ظل الحذاء -->
+                                <ellipse cx="300" cy="340" rx="180" ry="15" fill="#000000" opacity="0.15" filter="blur(8px)" />
+                                
+                                <!-- النعل السفلي (Continental) -->
+                                <path id="shoe-outsole" class="shoe-part" d="M 100 290 Q 200 320 300 310 Q 450 300 500 240 Q 520 220 505 210 L 480 230 Q 400 290 300 295 Q 150 300 90 270 Z" fill="#18181b" />
+                                
+                                <!-- النعل الأوسط (Boost) -->
+                                <path id="shoe-midsole" class="shoe-part" d="M 80 260 C 180 300, 350 300, 480 230 C 510 210, 520 240, 500 260 C 450 300, 350 320, 200 320 C 100 320, 60 290, 80 260 Z" fill="url(#grad-midsole-white)" />
+                                <!-- طبقة نسيج Boost -->
+                                <path d="M 80 260 C 180 300, 350 300, 480 230 C 510 210, 520 240, 500 260 C 450 300, 350 320, 200 320 C 100 320, 60 290, 80 260 Z" fill="url(#boost-texture)" />
+
+                                <!-- دعم الكعب (Heel Counter) -->
+                                <path id="shoe-heel" class="shoe-part" d="M 70 200 C 60 230, 80 270, 120 280 C 130 250, 120 210, 100 190 Z" fill="#000000" opacity="0.8" />
+                                
+                                <!-- الجزء العلوي (Primeknit) -->
+                                <path id="shoe-upper" class="shoe-part" d="M 120 180 C 150 140, 250 120, 320 150 C 400 180, 450 200, 480 230 C 420 250, 350 250, 280 250 C 200 250, 120 270, 100 230 C 80 200, 100 190, 120 180 Z" fill="url(#grad-upper-black)" />
+                                
+                                <!-- ياقة الكاحل (Collar) -->
+                                <path id="shoe-collar" class="shoe-part" d="M 90 180 C 100 150, 130 130, 160 140 C 140 160, 120 180, 90 180 Z" fill="#27272a" />
+
+                                <!-- قفص الأربطة (Lace Cage) -->
+                                <path id="shoe-cage" class="shoe-part" d="M 220 160 L 260 250 L 300 250 L 260 170 Z" fill="#18181b" opacity="0.9" />
+                                
+                                <!-- خطوط أديداس الثلاثة -->
+                                <g transform="translate(-10, 0)">
+                                    <line class="shoe-part stripe" x1="240" y1="180" x2="265" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                                    <line class="shoe-part stripe" x1="255" y1="175" x2="280" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                                    <line class="shoe-part stripe" x1="270" y1="170" x2="295" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                                </g>
+                                
+                                <!-- الأربطة (Laces) -->
+                                <path d="M 230 150 Q 250 140 270 160" fill="none" stroke="#333" stroke-width="3" />
+                                <path d="M 250 160 Q 270 150 290 170" fill="none" stroke="#333" stroke-width="3" />
+                                <path d="M 270 170 Q 290 160 310 180" fill="none" stroke="#333" stroke-width="3" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-y border-zinc-200 bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <p class="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-8">شركاء التكنولوجيا المبتكرة</p>
+            <div class="flex flex-wrap justify-center gap-10 md:gap-20 items-center opacity-70 grayscale" dir="ltr">
+                <div class="text-3xl font-black italic tracking-tighter">BOOST</div>
+                <div class="text-2xl font-bold uppercase tracking-widest">PRIMEKNIT</div>
+                <div class="text-2xl font-black border-4 border-current px-3 py-1">Continental</div>
+                <div class="text-2xl font-bold italic tracking-wider">TORSION SYSTEM</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 bg-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <h2 class="text-accent font-black tracking-widest uppercase mb-4">التشريح التقني</h2>
+                <h3 class="text-4xl md:text-5xl font-black mb-6">مصمم لتحطيم الأرقام القياسية.</h3>
+                <p class="text-lg text-zinc-400 font-medium">كل غرزة، كل قطرة من الإسفنج، تم تصميمها وهندستها بدقة لتمنحك أفضل تجربة جري على الإطلاق.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- الميزة 1 -->
+                <div class="bg-zinc-900 p-8 hover:bg-zinc-800 transition-colors border-t-4 border-accent reveal">
+                    <div class="w-14 h-14 bg-zinc-800 text-accent flex items-center justify-center mb-6">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 font-sans uppercase" dir="ltr">Light BOOST</h4>
+                    <p class="text-zinc-400 leading-relaxed font-medium">أخف بنسبة 30% من الجيل السابق. يوفر عودة طاقة غير مسبوقة وراحة مذهلة في كل خطوة.</p>
+                </div>
+                <!-- الميزة 2 -->
+                <div class="bg-zinc-900 p-8 hover:bg-zinc-800 transition-colors border-t-4 border-zinc-700 reveal delay-100">
+                    <div class="w-14 h-14 bg-zinc-800 text-white flex items-center justify-center mb-6">
+                        <i data-lucide="feather" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 font-sans uppercase" dir="ltr">PRIMEKNIT+ FORGED</h4>
+                    <p class="text-zinc-400 leading-relaxed font-medium">جزء علوي يلتف حول القدم مثل الجورب، يوفر دعمًا موجهًا وتهوية محسنة في المناطق الأكثر حرارة.</p>
+                </div>
+                <!-- الميزة 3 -->
+                <div class="bg-zinc-900 p-8 hover:bg-zinc-800 transition-colors border-t-4 border-zinc-700 reveal delay-200">
+                    <div class="w-14 h-14 bg-zinc-800 text-white flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 font-sans uppercase" dir="ltr">Continental™ Rubber</h4>
+                    <p class="text-zinc-400 leading-relaxed font-medium">نعل سفلي مطاطي يوفر ثباتًا فائقًا في الظروف الجافة والمبللة، ليمنحك ثقة كاملة في كل منعطف.</p>
+                </div>
+                <!-- الميزة 4 -->
+                <div class="bg-zinc-900 p-8 hover:bg-zinc-800 transition-colors border-t-4 border-zinc-700 reveal delay-300">
+                    <div class="w-14 h-14 bg-zinc-800 text-white flex items-center justify-center mb-6">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3 font-sans uppercase" dir="ltr">LEP System</h4>
+                    <p class="text-zinc-400 leading-relaxed font-medium">نظام الدفع الخطي يزيد من صلابة الانحناء بنسبة 15% لدفعة أكثر استجابة وسرعة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="design" class="py-24 bg-zinc-100 overflow-hidden relative">
+        <div class="absolute inset-0 z-0">
+             <div class="absolute text-[20vw] font-black text-zinc-200/50 leading-none select-none -translate-y-1/4 -translate-x-1/4 uppercase font-sans" dir="ltr">BOOST</div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                
+                <div class="mb-12 lg:mb-0 reveal">
+                    <h2 class="text-sm font-black tracking-widest text-zinc-500 uppercase mb-4">التشكيلة الجديدة</h2>
+                    <h3 class="text-4xl md:text-6xl font-black mb-6 text-primary">اختر <br>لونك المفضل.</h3>
+                    <p class="text-lg text-zinc-600 mb-10 leading-relaxed font-medium">
+                        تتوفر أحذية ألترا بوست بتشكيلة من الألوان الجريئة والكلاسيكية التي تعبر عن أسلوبك، سواء على مضمار الجري أو في شوارع المدينة.
+                    </p>
+                    
+                    <!-- أزرار اختيار اللون -->
+                    <div class="space-y-6">
+                        <h4 class="text-sm font-bold text-zinc-500 uppercase tracking-widest">اختر الإصدار</h4>
+                        <div class="flex flex-wrap gap-4">
+                            <!-- زر أسود أساسي -->
+                            <button onclick="changeShoeTheme('coreBlack')" class="group flex items-center gap-3 bg-white pr-2 pl-4 py-2 border border-zinc-300 shadow-sm hover:border-primary transition-all rounded-full">
+                                <div id="btn-coreBlack" class="w-8 h-8 rounded-full bg-zinc-900 border-2 border-primary shadow-[0_0_10px_rgba(0,0,0,0.2)] transition-all"></div>
+                                <span class="text-sm font-bold text-zinc-800">Core Black</span>
+                            </button>
+                            
+                            <!-- زر أبيض سحابي -->
+                            <button onclick="changeShoeTheme('cloudWhite')" class="group flex items-center gap-3 bg-white pr-2 pl-4 py-2 border border-zinc-300 shadow-sm hover:border-primary transition-all rounded-full">
+                                <div id="btn-cloudWhite" class="w-8 h-8 rounded-full bg-zinc-100 border-2 border-transparent transition-all"></div>
+                                <span class="text-sm font-bold text-zinc-500 group-hover:text-zinc-800">Cloud White</span>
+                            </button>
+                            
+                            <!-- زر أحمر شمسي -->
+                            <button onclick="changeShoeTheme('solarRed')" class="group flex items-center gap-3 bg-white pr-2 pl-4 py-2 border border-zinc-300 shadow-sm hover:border-primary transition-all rounded-full">
+                                <div id="btn-solarRed" class="w-8 h-8 rounded-full bg-red-600 border-2 border-transparent transition-all"></div>
+                                <span class="text-sm font-bold text-zinc-500 group-hover:text-zinc-800">Solar Red</span>
+                            </button>
+                            
+                            <!-- زر أخضر ليموني -->
+                            <button onclick="changeShoeTheme('lucidLemon')" class="group flex items-center gap-3 bg-white pr-2 pl-4 py-2 border border-zinc-300 shadow-sm hover:border-primary transition-all rounded-full">
+                                <div id="btn-lucidLemon" class="w-8 h-8 rounded-full bg-[#cfff04] border-2 border-transparent transition-all"></div>
+                                <span class="text-sm font-bold text-zinc-500 group-hover:text-zinc-800">Lucid Lemon</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- حاوية العرض التفاعلي SVG -->
+                <div class="relative flex justify-center reveal">
+                    <!-- خلفية دائرية تبرز الحذاء -->
+                    <div id="ambient-circle" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-96 md:h-96 rounded-full bg-zinc-200 transition-colors duration-700 z-0"></div>
+                    
+                    <!-- تكرار SVG للتفاعل في قسم الألوان -->
+                    <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" class="relative z-10 w-full h-auto drop-shadow-xl transform -rotate-6 hover:rotate-0 transition-transform duration-500">
+                        <!-- الظل -->
+                        <ellipse cx="300" cy="340" rx="180" ry="15" fill="#000000" opacity="0.2" filter="blur(8px)" />
+                        
+                        <!-- النعل السفلي -->
+                        <path id="int-outsole" class="shoe-part" d="M 100 290 Q 200 320 300 310 Q 450 300 500 240 Q 520 220 505 210 L 480 230 Q 400 290 300 295 Q 150 300 90 270 Z" fill="#18181b" />
+                        
+                        <!-- النعل الأوسط -->
+                        <path id="int-midsole" class="shoe-part" d="M 80 260 C 180 300, 350 300, 480 230 C 510 210, 520 240, 500 260 C 450 300, 350 320, 200 320 C 100 320, 60 290, 80 260 Z" fill="#ffffff" />
+                        
+                        <!-- دعم الكعب -->
+                        <path id="int-heel" class="shoe-part" d="M 70 200 C 60 230, 80 270, 120 280 C 130 250, 120 210, 100 190 Z" fill="#111" />
+                        
+                        <!-- الجزء العلوي -->
+                        <path id="int-upper" class="shoe-part" d="M 120 180 C 150 140, 250 120, 320 150 C 400 180, 450 200, 480 230 C 420 250, 350 250, 280 250 C 200 250, 120 270, 100 230 C 80 200, 100 190, 120 180 Z" fill="#18181b" />
+                        
+                        <!-- ياقة الكاحل -->
+                        <path id="int-collar" class="shoe-part" d="M 90 180 C 100 150, 130 130, 160 140 C 140 160, 120 180, 90 180 Z" fill="#27272a" />
+
+                        <!-- قفص الأربطة -->
+                        <path id="int-cage" class="shoe-part" d="M 220 160 L 260 250 L 300 250 L 260 170 Z" fill="#000" opacity="0.9" />
+                        
+                        <!-- خطوط أديداس الثلاثة -->
+                        <g transform="translate(-10, 0)">
+                            <line id="int-stripe1" class="shoe-part" x1="240" y1="180" x2="265" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                            <line id="int-stripe2" class="shoe-part" x1="255" y1="175" x2="280" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                            <line id="int-stripe3" class="shoe-part" x1="270" y1="170" x2="295" y2="240" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal border-b border-zinc-200 pb-8">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-black text-primary mb-4">آراء العدائين.</h2>
+                    <div class="flex items-center gap-3">
+                        <div class="flex text-black">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current text-zinc-300"></i>
+                        </div>
+                        <p class="text-zinc-600 font-bold">4.7/5 (استناداً إلى 12,450 تقييم)</p>
+                    </div>
+                </div>
+                <button class="mt-6 md:mt-0 font-bold underline underline-offset-4 hover:text-zinc-600 transition-colors">قراءة كل المراجعات</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- المراجعة 1 -->
+                <div class="bg-zinc-50 p-8 hover:bg-zinc-100 transition-colors reveal">
+                    <div class="flex text-black mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-primary mb-2">أفضل حذاء جري جربته.</h4>
+                    <p class="text-zinc-600 font-medium leading-relaxed mb-6">"الوزن الخفيف الجديد ملحوظ جداً. لقد خفضت دقيقة كاملة من وقتي في الجري لمسافة 5 كيلومترات. طاقة الـ Boost لا تزال الأفضل في السوق."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-zinc-300 flex items-center justify-center font-bold text-sm">أ.م</div>
+                        <div>
+                            <p class="text-sm font-bold">أحمد محمود</p>
+                            <p class="text-xs text-zinc-500">عداء ماراثون</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المراجعة 2 -->
+                <div class="bg-zinc-50 p-8 hover:bg-zinc-100 transition-colors reveal delay-100">
+                    <div class="flex text-black mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-primary mb-2">راحة يومية مذهلة.</h4>
+                    <p class="text-zinc-600 font-medium leading-relaxed mb-6">"اشتريتها للجري ولكنني أصبحت أرتديها كل يوم في العمل. الجزء العلوي (Primeknit) يتنفس بشكل ممتاز وقدمي لا تتعب أبداً."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-zinc-300 flex items-center justify-center font-bold text-sm">س.ع</div>
+                        <div>
+                            <p class="text-sm font-bold">سارة عبدالله</p>
+                            <p class="text-xs text-zinc-500">مشتري معتمد</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- المراجعة 3 -->
+                <div class="bg-zinc-50 p-8 hover:bg-zinc-100 transition-colors reveal delay-200">
+                    <div class="flex text-black mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current"></i><i data-lucide="star" class="w-4 h-4 fill-current text-zinc-300"></i>
+                    </div>
+                    <h4 class="font-bold text-lg text-primary mb-2">ثبات ممتاز في المطر.</h4>
+                    <p class="text-zinc-600 font-medium leading-relaxed mb-6">"المطاط السفلي من Continental يصنع فارقاً كبيراً. ركضت في جو ممطر ولم أشعر بأي انزلاق. المقاس مناسب تماماً (True to size)."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-zinc-300 flex items-center justify-center font-bold text-sm">خ.ف</div>
+                        <div>
+                            <p class="text-sm font-bold">خالد فهد</p>
+                            <p class="text-xs text-zinc-500">مشتري معتمد</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-zinc-100">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black text-primary mb-4">الأسئلة الشائعة</h2>
+                <p class="text-lg text-zinc-600 font-medium">كل ما تحتاج لمعرفته قبل الشراء.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- سؤال 1 -->
+                <div class="bg-white border border-zinc-200 transition-all duration-300">
+                    <button class="faq-button w-full px-6 py-6 text-right flex justify-between items-center focus:outline-none hover:bg-zinc-50">
+                        <span class="font-bold text-lg text-primary">هل المقاس مضبوط أم أحتاج لمقاس أكبر؟</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-zinc-500 transition-transform duration-300 icon-plus"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white">
+                        <div class="px-6 pb-6 text-zinc-600 font-medium">
+                            أحذية Ultraboost مصممة لتكون ملائمة تماماً (True to size) وتلتف حول القدم بفضل نسيج Primeknit. إذا كنت تفضل مساحة أوسع للأصابع أو كانت قدمك عريضة، ننصح بطلب نصف مقاس أكبر.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="bg-white border border-zinc-200 transition-all duration-300">
+                    <button class="faq-button w-full px-6 py-6 text-right flex justify-between items-center focus:outline-none hover:bg-zinc-50">
+                        <span class="font-bold text-lg text-primary">هل هذا الحذاء مناسب للمسافات الطويلة (الماراثون)؟</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-zinc-500 transition-transform duration-300 icon-plus"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white">
+                        <div class="px-6 pb-6 text-zinc-600 font-medium">
+                            نعم بالتأكيد. يوفر نعل Boost أقصى درجات امتصاص الصدمات وعودة الطاقة، مما يجعله مثالياً للجري لمسافات طويلة وتقليل الإجهاد على المفاصل.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="bg-white border border-zinc-200 transition-all duration-300">
+                    <button class="faq-button w-full px-6 py-6 text-right flex justify-between items-center focus:outline-none hover:bg-zinc-50">
+                        <span class="font-bold text-lg text-primary">كيف يمكنني تنظيف الحذاء؟</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-zinc-500 transition-transform duration-300 icon-plus"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-white">
+                        <div class="px-6 pb-6 text-zinc-600 font-medium">
+                            نوصي بتنظيف الحذاء يدوياً باستخدام ماء دافئ وصابون معتدل مع فرشاة ناعمة. لا تضعه في الغسالة الأوتوماتيكية للحفاظ على جودة نسيج Primeknit ونعل Boost.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-primary text-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 relative z-10 reveal">
+            <h2 class="text-5xl md:text-7xl font-black mb-6 uppercase tracking-tight">أطلق <span class="text-accent">طاقتك.</span></h2>
+            <p class="text-xl text-zinc-400 mb-10 max-w-2xl mx-auto font-medium">انضم إلى مجتمع نادي أديداس للعدائين (adiClub) واحصل على شحن مجاني واسترجاع خلال 30 يوماً وتجارب حصرية.</p>
+            <button class="bg-white hover:bg-zinc-200 text-primary px-12 py-5 font-black text-xl uppercase tracking-wider transition-all transform hover:-translate-y-1 shadow-xl">
+                تسوق Ultraboost
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-zinc-900 text-zinc-400 py-16 border-t-4 border-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <!-- الشعار في التذييل -->
+                    <div class="mb-6">
+                        <svg viewBox="0 0 100 100" class="w-12 h-12 text-white">
+                            <polygon points="10,80 30,80 50,30 30,30" fill="currentColor" />
+                            <polygon points="40,80 60,80 80,30 60,30" fill="currentColor" />
+                            <polygon points="70,80 90,80 110,30 90,30" fill="currentColor" />
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 uppercase">المنتجات</h4>
+                    <ul class="space-y-3 font-medium text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">الأحذية</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الملابس</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">الإكسسوارات</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">وصل حديثاً</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 uppercase">الدعم</h4>
+                    <ul class="space-y-3 font-medium text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">المساعدة</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">استرجاع الطلبات</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">تتبع الطلب</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">دليل المقاسات</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 uppercase">تابع أديداس</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-white hover:text-primary transition-all"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-bold text-zinc-500 uppercase">
+                <p>&copy; 2026 أديداس. جميع الحقوق محفوظة.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">إعدادات ملفات تعريف الارتباط</a>
+                    <a href="#" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+                    <a href="#" class="hover:text-white transition-colors">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تهيئة أيقونات Lucide
+        lucide.createIcons();
+
+        // 1. تبديل قائمة الجوال
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // 2. خلفية شريط التنقل عند التمرير
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm');
+                navbar.querySelector('.absolute').classList.replace('bg-white/80', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.querySelector('.absolute').classList.replace('bg-white/95', 'bg-white/80');
+            }
+        });
+
+        // 3. حركة الظهور عند التمرير باستخدام Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 4. منطق الأسئلة الشائعة (Accordion)
+        const faqButtons = document.querySelectorAll('.faq-button');
+        
+        faqButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('.icon-plus');
+                const isOpen = content.style.maxHeight;
+
+                // إغلاق جميع الأسئلة الأخرى
+                document.querySelectorAll('.faq-content').forEach(item => {
+                    item.style.maxHeight = null;
+                });
+                document.querySelectorAll('.icon-plus').forEach(item => {
+                    // Reset icon to plus
+                    item.innerHTML = '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>';
+                    item.style.transform = 'rotate(0deg)';
+                });
+
+                // تبديل السؤال الحالي
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    // Change to minus icon
+                    icon.innerHTML = '<line x1="5" y1="12" x2="19" y2="12"></line>';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // 5. مبدل ألوان الحذاء التفاعلي
+        const themes = {
+            coreBlack: {
+                upper: '#18181b', // Almost Black
+                collar: '#27272a',
+                midsole: '#ffffff',
+                outsole: '#18181b',
+                heel: '#111111',
+                cage: '#000000',
+                stripes: '#ffffff',
+                ambientClass: 'bg-zinc-200'
+            },
+            cloudWhite: {
+                upper: '#f4f4f5', // Light Grey/White
+                collar: '#e4e4e7',
+                midsole: '#ffffff',
+                outsole: '#a1a1aa', // Grey outsole
+                heel: '#d4d4d8',
+                cage: '#e4e4e7',
+                stripes: '#18181b', // Black stripes
+                ambientClass: 'bg-zinc-100'
+            },
+            solarRed: {
+                upper: '#dc2626', // Red
+                collar: '#b91c1c',
+                midsole: '#ffffff',
+                outsole: '#000000',
+                heel: '#991b1b',
+                cage: '#b91c1c',
+                stripes: '#ffffff',
+                ambientClass: 'bg-red-100'
+            },
+            lucidLemon: {
+                upper: '#cfff04', // Neon Yellow/Green
+                collar: '#a3cc00',
+                midsole: '#ffffff',
+                outsole: '#18181b',
+                heel: '#85a300',
+                cage: '#a3cc00',
+                stripes: '#18181b', // Black stripes
+                ambientClass: 'bg-[#f4ffb3]'
+            }
+        };
+
+        function changeShoeTheme(themeKey) {
+            const theme = themes[themeKey];
+            
+            // تحديث عناصر الـ SVG التفاعلي في قسم التصميم
+            document.getElementById('int-upper').setAttribute('fill', theme.upper);
+            document.getElementById('int-collar').setAttribute('fill', theme.collar);
+            document.getElementById('int-midsole').setAttribute('fill', theme.midsole);
+            document.getElementById('int-outsole').setAttribute('fill', theme.outsole);
+            document.getElementById('int-heel').setAttribute('fill', theme.heel);
+            document.getElementById('int-cage').setAttribute('fill', theme.cage);
+            
+            document.getElementById('int-stripe1').setAttribute('stroke', theme.stripes);
+            document.getElementById('int-stripe2').setAttribute('stroke', theme.stripes);
+            document.getElementById('int-stripe3').setAttribute('stroke', theme.stripes);
+            
+            // تحديث الدائرة الخلفية
+            const ambient = document.getElementById('ambient-circle');
+            ambient.className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-96 md:h-96 rounded-full transition-colors duration-700 z-0 ${theme.ambientClass}`;
+
+            // تحديث حالة أزرار واجهة المستخدم (تجريد الحدود ثم إضافتها للزر المحدد)
+            const btns = ['coreBlack', 'cloudWhite', 'solarRed', 'lucidLemon'];
+            btns.forEach(btnKey => {
+                document.getElementById('btn-' + btnKey).parentElement.classList.remove('border-primary');
+                document.getElementById('btn-' + btnKey).parentElement.classList.add('border-zinc-300');
+                // إزالة الظل من العنصر الداخلي
+                document.getElementById('btn-' + btnKey).classList.remove('border-primary', 'shadow-[0_0_10px_rgba(0,0,0,0.2)]');
+                document.getElementById('btn-' + btnKey).classList.add('border-transparent');
+            });
+
+            // تفعيل الزر المختار
+            document.getElementById('btn-' + themeKey).parentElement.classList.remove('border-zinc-300');
+            document.getElementById('btn-' + themeKey).parentElement.classList.add('border-primary');
+            
+            if(themeKey === 'coreBlack' || themeKey === 'cloudWhite' || themeKey === 'lucidLemon') {
+                 document.getElementById('btn-' + themeKey).classList.remove('border-transparent');
+                 document.getElementById('btn-' + themeKey).classList.add('border-primary');
+            } else {
+                 document.getElementById('btn-' + themeKey).classList.remove('border-transparent');
+                 document.getElementById('btn-' + themeKey).classList.add('border-white', 'shadow-[0_0_10px_rgba(220,38,38,0.4)]');
+            }
+        }
+        
+        // تشغيل الرسوم المتحركة الأولية
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach((el, index) => {
+                    if(index < 2) { 
+                         el.classList.add('active');
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
